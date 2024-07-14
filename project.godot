@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Template"
+config/name="Drag out"
+config/version="0.0.0"
 run/main_scene="res://scenes/screens/main_menu.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -25,16 +26,15 @@ SoundManager="*res://addons/sound_manager/sound_manager.gd"
 g="*res://autoloads/global.gd"
 Onstart="*res://autoloads/onstart.gd"
 SceneManager="*res://addons/awesome_scene_manager/autoloads/SceneManager.tscn"
-Debug="*res://addons/awesome_debug_log/autoloads/debug.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 Cursor="*res://addons/awesome_custom_cursor/Autoloads/Cursor.tscn"
 
 [display]
 
-window/size/viewport_width=800
-window/size/viewport_height=450
-window/size/window_width_override=800
-window/size/window_height_override=450
+window/size/viewport_width=180
+window/size/viewport_height=320
+window/size/window_width_override=360
+window/size/window_height_override=640
 window/stretch/mode="canvas_items"
 
 [dotnet]
@@ -43,7 +43,7 @@ project/assembly_name="Template"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/awesome_custom_cursor/plugin.cfg", "res://addons/awesome_debug_log/plugin.cfg", "res://addons/awesome_input_icons/plugin.cfg", "res://addons/awesome_scene_manager/plugin.cfg", "res://addons/nv.file_system/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/save_system/plugin.cfg", "res://addons/sound_manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/awesome_custom_cursor/plugin.cfg", "res://addons/awesome_input_icons/plugin.cfg", "res://addons/awesome_scene_manager/plugin.cfg", "res://addons/nv.file_system/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/save_system/plugin.cfg", "res://addons/sound_manager/plugin.cfg")
 
 [filesystem]
 
