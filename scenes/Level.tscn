@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bx40dl2et5fuu"]
+
+[ext_resource type="Script" path="res://classes/Level.gd" id="1_l8aqm"]
+[ext_resource type="Script" path="res://components/GameState.gd" id="2_ofymm"]
+[ext_resource type="PackedScene" uid="uid://ds4whqb8apmwn" path="res://scenes/screens/pause_menu.tscn" id="2_xx3c8"]
+[ext_resource type="Script" path="res://components/Health.gd" id="4_ikipk"]
+
+[node name="Level" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_l8aqm")
+
+[node name="GameState" type="Node" parent="." node_paths=PackedStringArray("pause_menu")]
+script = ExtResource("2_ofymm")
+pause_menu = NodePath("pause_menu")
+
+[node name="pause_menu" parent="GameState" instance=ExtResource("2_xx3c8")]
+visible = false
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_ikipk")
