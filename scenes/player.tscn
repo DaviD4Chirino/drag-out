@@ -1,23 +1,18 @@
-[gd_scene load_steps=9 format=3 uid="uid://dfnqydnmydjr4"]
+[gd_scene load_steps=5 format=3 uid="uid://dfnqydnmydjr4"]
 
 [ext_resource type="Script" path="res://classes/Player.gd" id="1_6wwhw"]
 [ext_resource type="Texture2D" uid="uid://bgi4txwxc8rne" path="res://assets/breakout/balls.png" id="1_lpgb3"]
-[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2D.gd" id="2_gsxam"]
-[ext_resource type="Script" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_fhprf"]
-[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_6ddad"]
 [ext_resource type="Script" path="res://components/MouseDrag.gd" id="5_njknp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ehgrm"]
 radius = 4.5
 
-[sub_resource type="Resource" id="Resource_f6dcr"]
-script = ExtResource("3_fhprf")
-duration = 1.0
-transition = 0
-ease = 2
-
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 2147483648
 script = ExtResource("1_6wwhw")
+line_length = 0.3
+min_strength = 50.0
+max_strength = 300.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_lpgb3")
@@ -27,17 +22,11 @@ vframes = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ehgrm")
 
-[node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
-script = ExtResource("2_gsxam")
-follow_mode = 1
-follow_target = NodePath("..")
-tween_resource = SubResource("Resource_f6dcr")
-follow_damping = true
-
-[node name="Camera2D" type="Camera2D" parent="PhantomCamera2D"]
-
-[node name="PhantomCameraHost" type="Node" parent="PhantomCamera2D/Camera2D"]
-script = ExtResource("4_6ddad")
-
 [node name="MouseDrag" type="Node2D" parent="."]
 script = ExtResource("5_njknp")
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+
+[connection signal="drag_ended" from="MouseDrag" to="." method="_on_mouse_drag_drag_ended"]
+[connection signal="dragging" from="MouseDrag" to="." method="_on_mouse_drag_dragging"]

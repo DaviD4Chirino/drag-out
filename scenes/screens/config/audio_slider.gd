@@ -22,7 +22,7 @@ func update_value_text(value: float):
 
 func update_default_values():
 	if Engine.is_editor_hint(): return
-	var audio_settings: Dictionary = SaveSystem.get_var(SavePaths.audio_settings)
+	var audio_settings = SaveSystem.get_var(SavePaths.audio_settings)
 
 	if audio_settings:
 		var value = audio_settings[bus]

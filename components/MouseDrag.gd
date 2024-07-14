@@ -17,7 +17,7 @@ signal dragging(from: Vector2, to: Vector2, direction: Vector2)
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.is_pressed():
-			starting_position = get_global_mouse_position()
+			starting_position = get_local_mouse_position()
 			is_dragging = true
 			drag_started.emit(starting_position)
 
@@ -26,6 +26,7 @@ func _input(event: InputEvent) -> void:
 			drag_ended.emit(ending_position)
 
 	if event is InputEventMouseMotion and is_dragging:
-		ending_position = get_global_mouse_position()
+		ending_position = get_local_mouse_position()
 		direction = starting_position.direction_to(ending_position)
+		# prints(starting_position, ending_position, direction)
 		dragging.emit(starting_position, ending_position, direction)
