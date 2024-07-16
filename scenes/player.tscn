@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dfnqydnmydjr4"]
+[gd_scene load_steps=6 format=3 uid="uid://dfnqydnmydjr4"]
 
 [ext_resource type="Script" path="res://classes/Player.gd" id="1_6wwhw"]
 [ext_resource type="Texture2D" uid="uid://bgi4txwxc8rne" path="res://assets/breakout/balls.png" id="1_lpgb3"]
+[ext_resource type="PackedScene" uid="uid://bbpqk4gta7w1j" path="res://scenes/arrow_guide.tscn" id="4_drthp"]
 [ext_resource type="Script" path="res://components/MouseDrag.gd" id="5_njknp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ehgrm"]
@@ -13,6 +14,7 @@ script = ExtResource("1_6wwhw")
 line_length = 0.3
 min_strength = 50.0
 max_strength = 300.0
+force_absorption = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_lpgb3")
@@ -28,5 +30,13 @@ script = ExtResource("5_njknp")
 [node name="Line2D" type="Line2D" parent="."]
 points = PackedVector2Array(0, 0, 0, 0)
 
+[node name="ArrowPivot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="ArrowGuide" parent="ArrowPivot" instance=ExtResource("4_drthp")]
+unique_name_in_owner = true
+position = Vector2(-13, 0)
+
 [connection signal="drag_ended" from="MouseDrag" to="." method="_on_mouse_drag_drag_ended"]
+[connection signal="drag_started" from="MouseDrag" to="." method="_on_mouse_drag_drag_started"]
 [connection signal="dragging" from="MouseDrag" to="." method="_on_mouse_drag_dragging"]

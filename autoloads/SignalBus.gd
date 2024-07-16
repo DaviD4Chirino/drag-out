@@ -3,6 +3,7 @@ extends Node
 
 func _ready():
 	process_mode = PROCESS_MODE_ALWAYS
+	player_stopped.connect(test_signal)
 
 ## Engine State Signals
 signal game_paused
@@ -11,6 +12,8 @@ signal game_restarted
 signal level_restarted
 ##
 
+signal player_stopped()
+
 ##use this to check if the signal was emitted
 func test_signal():
-	print("test signal")
+	print("p stop")
