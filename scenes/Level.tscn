@@ -25,4 +25,3 @@ script = ExtResource("4_ikipk")
 
 [node name="Player" parent="." instance=ExtResource("6_k2diq")]
 position = Vector2(85, 126)
-force_absorption = 3.0

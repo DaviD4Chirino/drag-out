@@ -5,8 +5,9 @@ class_name Player
 @export_range(0.0, 1.0, 0.01) var line_length: float = 0
 @export var min_strength: float = 25
 @export var max_strength: float = 50
-
 @export var force_absorption: float = 50
+
+@export var sensitivity: float = 15
 
 @onready var strength: float = 0: set = set_strength
 @onready var line: Line2D = $Line2D
@@ -33,9 +34,8 @@ func _on_mouse_drag_dragging(from: Vector2, to: Vector2, direction: Vector2) -> 
 	strength = from.distance_to(to)
 	drag_direction = direction
 	var length: Vector2 = direction * lerpf(0.0, strength, line_length)
-	%ArrowGuide.points[1] = length
-	# %ArrowGuide.length = strength * 0.01
-	# %ArrowPivot.rotation = -direction.angle()
+	%ArrowGuide.length = length.length() * 0.5
+	%ArrowPivotPoint.rotation = direction.angle()
 
 func _on_mouse_drag_drag_ended(_position: Vector2) -> void:
 	var force: Vector2 = (drag_direction * strength) * - 1
@@ -51,3 +51,4 @@ func _on_mouse_drag_drag_ended(_position: Vector2) -> void:
 func set_strength(new_strength: float) -> void:
 	strength = new_strength
 	strength = clampf(strength, min_strength, max_strength)
+	# strength = lerp(min_strength, max_strength, strength_lerp)

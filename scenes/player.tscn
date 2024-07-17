@@ -11,7 +11,7 @@ radius = 4.5
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 2147483648
 script = ExtResource("1_6wwhw")
-line_length = 0.3
+line_length = 0.2
 min_strength = 50.0
 max_strength = 300.0
 force_absorption = 5.0
@@ -30,12 +30,13 @@ script = ExtResource("5_njknp")
 [node name="Line2D" type="Line2D" parent="."]
 points = PackedVector2Array(0, 0, 0, 0)
 
-[node name="ArrowPivot" type="Node2D" parent="."]
+[node name="ArrowPivotPoint" type="Node2D" parent="."]
 unique_name_in_owner = true
 
-[node name="ArrowGuide" parent="ArrowPivot" instance=ExtResource("4_drthp")]
+[node name="ArrowGuide" parent="ArrowPivotPoint" instance=ExtResource("4_drthp")]
 unique_name_in_owner = true
-position = Vector2(-13, 0)
+position = Vector2(22, 0)
+rotation = 3.14159
 
 [connection signal="drag_ended" from="MouseDrag" to="." method="_on_mouse_drag_drag_ended"]
 [connection signal="drag_started" from="MouseDrag" to="." method="_on_mouse_drag_drag_started"]
