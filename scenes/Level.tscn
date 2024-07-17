@@ -27,4 +27,5 @@ script = ExtResource("4_ikipk")
 position = Vector2(32, 25)
 strength = 40.0
 arrow_length = 0.58
+slowdown_scale = 0.1
 drag_min_distance = 10.0

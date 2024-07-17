@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://dfnqydnmydjr4"]
+[gd_scene load_steps=9 format=3 uid="uid://dfnqydnmydjr4"]
 
 [ext_resource type="Script" path="res://classes/Player.gd" id="1_6wwhw"]
 [ext_resource type="Texture2D" uid="uid://bgi4txwxc8rne" path="res://assets/breakout/balls.png" id="1_lpgb3"]
 [ext_resource type="PackedScene" uid="uid://bbpqk4gta7w1j" path="res://scenes/arrow_guide.tscn" id="4_drthp"]
 [ext_resource type="Script" path="res://components/MouseDrag.gd" id="5_njknp"]
 [ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="5_uvsaf"]
+[ext_resource type="Script" path="res://components/engine/TimeScale.gd" id="6_aatny"]
 
 [sub_resource type="Curve" id="Curve_co8nw"]
 _data = [Vector2(0, 1), 0.0, -0.740995, 0, 0, Vector2(1, 0), 0.244528, 0.0, 0, 0]
@@ -18,6 +19,10 @@ radius = 4.0
 collision_mask = 2147483648
 script = ExtResource("1_6wwhw")
 force_absorption = 5.0
+
+[node name="TimeScale" type="Node" parent="."]
+script = ExtResource("6_aatny")
+time_scale = 0.1
 
 [node name="Trail2D" type="Line2D" parent="."]
 visible = false
@@ -48,5 +53,7 @@ position = Vector2(22, 0)
 rotation = 3.14159
 
 [connection signal="drag_ended" from="MouseDrag" to="." method="_on_mouse_drag_drag_ended"]
+[connection signal="drag_ended" from="MouseDrag" to="TimeScale" method="restore_time" unbinds=1]
 [connection signal="drag_started" from="MouseDrag" to="." method="_on_mouse_drag_drag_started"]
+[connection signal="drag_started" from="MouseDrag" to="TimeScale" method="scale_time" unbinds=1]
 [connection signal="dragging" from="MouseDrag" to="." method="_on_mouse_drag_dragging"]
