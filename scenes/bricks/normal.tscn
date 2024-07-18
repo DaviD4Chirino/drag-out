@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://dvgnpl5mvai8q"]
+[gd_scene load_steps=19 format=3 uid="uid://dvgnpl5mvai8q"]
 
 [ext_resource type="Script" path="res://classes/Brick.gd" id="1_3tc8c"]
 [ext_resource type="Shader" path="res://shaders/color_cycling.gdshader" id="2_48hvi"]
 [ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="2_q8rbi"]
 [ext_resource type="Script" path="res://components/interaction/Hurtbox.gd" id="3_dn8l6"]
 [ext_resource type="Script" path="res://components/Health.gd" id="4_px31a"]
+[ext_resource type="Shader" path="res://shaders/hit_flash.gdshader" id="4_r7ave"]
 [ext_resource type="Script" path="res://components/PlayAnimation.gd" id="6_6e3j8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p2ae0"]
@@ -12,10 +13,8 @@ size = Vector2(16, 8)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ao25d"]
 resource_local_to_scene = true
-shader = ExtResource("2_48hvi")
-shader_parameter/start_frame = 0
-shader_parameter/current_frame = 0
-shader_parameter/mix_ratio = 0.0
+shader = ExtResource("4_r7ave")
+shader_parameter/active = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8787v"]
 atlas = ExtResource("2_q8rbi")
@@ -49,6 +48,45 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_3ankr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/mix_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:material:shader_parameter/current_frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:material:shader_parameter/active")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="Animation" id="Animation_rfyv6"]
 resource_name = "color_cycle"
 length = 0.3
@@ -77,38 +115,70 @@ tracks/1/keys = {
 "update": 0,
 "values": [0, 5]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:material:shader")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_48hvi")]
+}
 
-[sub_resource type="Animation" id="Animation_3ankr"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_jhslk"]
+resource_name = "die"
+
+[sub_resource type="Animation" id="Animation_6y1h8"]
+resource_name = "hit_flash"
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:material:shader_parameter/mix_ratio")
+tracks/0/path = NodePath("Sprite:material:shader")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
+"update": 1,
+"values": [ExtResource("4_r7ave")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:material:shader_parameter/current_frame")
+tracks/1/path = NodePath("Sprite:material:shader_parameter/active")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0]
+"values": [true, false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5joil"]
 _data = {
 "RESET": SubResource("Animation_3ankr"),
-"color_cycle": SubResource("Animation_rfyv6")
+"color_cycle": SubResource("Animation_rfyv6"),
+"die": SubResource("Animation_jhslk"),
+"hit_flash": SubResource("Animation_6y1h8")
 }
 
 [node name="BlockNormal" type="StaticBody2D"]
@@ -143,6 +213,11 @@ script = ExtResource("6_6e3j8")
 animation_player = NodePath("../AnimationPlayer")
 animation_name = &"color_cycle"
 
+[node name="PlayHitFlash" type="Node" parent="." node_paths=PackedStringArray("animation_player")]
+script = ExtResource("6_6e3j8")
+animation_player = NodePath("../AnimationPlayer")
+animation_name = &"hit_flash"
+
 [connection signal="changed" from="Hurtbox/HealthComponent" to="Sprite" method="set_frame"]
 [connection signal="damaged" from="Hurtbox/HealthComponent" to="PlayAnimationComponent" method="play" unbinds=1]
-[connection signal="died" from="Hurtbox/HealthComponent" to="." method="queue_free"]
+[connection signal="died" from="Hurtbox/HealthComponent" to="PlayHitFlash" method="play"]
