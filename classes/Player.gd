@@ -26,6 +26,10 @@ func _physics_process(delta):
 		if velocity.length() <= 0.0: return
 		velocity = velocity.normalized() * (velocity.length() - force_absorption)
 
+func bounce(dir: Vector2):
+	velocity = bounce(dir)
+	pass
+
 func _on_mouse_drag_drag_started(_position: Vector2) -> void:
 	# Engine.time_scale = slowdown_scale
 	pass
