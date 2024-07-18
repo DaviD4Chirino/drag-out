@@ -95,6 +95,9 @@ func damage(amount: int) -> void:
 		await get_tree().create_timer(cooldown, false).timeout
 		invulnerable = false
 
+func kill() -> void:
+	damage(max_health)
+
 ## Return whether the health should be considered "dead".
 func is_dead() -> bool:
 	return not is_alive()

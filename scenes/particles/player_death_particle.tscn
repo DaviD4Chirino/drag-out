@@ -27,6 +27,7 @@ animations = [{
 }]
 
 [node name="PlayerDeathParticle" type="Node2D"]
+scale = Vector2(2, 2)
 script = ExtResource("1_m5d3p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

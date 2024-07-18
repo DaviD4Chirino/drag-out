@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dfnqydnmydjr4"]
+[gd_scene load_steps=22 format=3 uid="uid://dfnqydnmydjr4"]
 
 [ext_resource type="Script" path="res://classes/Player.gd" id="1_6wwhw"]
 [ext_resource type="Texture2D" uid="uid://bgi4txwxc8rne" path="res://assets/breakout/balls.png" id="1_lpgb3"]
@@ -6,10 +6,13 @@
 [ext_resource type="Script" path="res://components/MouseDrag.gd" id="5_njknp"]
 [ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="5_uvsaf"]
 [ext_resource type="Script" path="res://components/engine/TimeScale.gd" id="6_aatny"]
+[ext_resource type="Script" path="res://components/interaction/Hurtbox.gd" id="6_xpeu6"]
 [ext_resource type="Script" path="res://components/interaction/Hitbox.gd" id="7_3m2sm"]
+[ext_resource type="Script" path="res://components/PlayAnimation.gd" id="8_36xli"]
 [ext_resource type="Script" path="res://scenes/bullet_spawner.gd" id="8_7487g"]
 [ext_resource type="PackedScene" uid="uid://gocibnpm2sqq" path="res://scenes/particles/player_death_particle.tscn" id="9_x3ft8"]
 [ext_resource type="Script" path="res://resources/bulletSpawnerData.gd" id="10_e2w2c"]
+[ext_resource type="Script" path="res://components/Health.gd" id="10_t6e1v"]
 
 [sub_resource type="Curve" id="Curve_co8nw"]
 _data = [Vector2(0, 1), 0.0, -0.740995, 0, 0, Vector2(1, 0), 0.244528, 0.0, 0, 0]
@@ -22,24 +25,68 @@ radius = 3.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_rby6y"]
 radius = 4.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ejvj"]
+radius = 3.0
+
 [sub_resource type="Resource" id="Resource_al1no"]
 script = ExtResource("10_e2w2c")
 bullet_scene = ExtResource("9_x3ft8")
 direction = Vector2(1, 0)
-number_of_bullets = 6
-spread = 150.0
+number_of_bullets = 12
+spread = 160.0
 shots = 2
-delay_between_shots = 0.3
-rotate_each_shot = 15.0
+delay_between_shots = 0.15
+rotate_each_shot = 0.0
+
+[sub_resource type="Animation" id="Animation_a3tm4"]
+resource_name = "die"
+length = 0.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BulletSpawner")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_x0x2c"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5je0"]
+_data = {
+"RESET": SubResource("Animation_x0x2c"),
+"die": SubResource("Animation_a3tm4")
+}
 
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 2147483648
 script = ExtResource("1_6wwhw")
 force_absorption = 5.0
 
-[node name="TimeScale" type="Node" parent="."]
-script = ExtResource("6_aatny")
-time_scale = 0.1
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1.19209e-07, 0.5)
+scale = Vector2(0.7, 0.65)
 
 [node name="Trail2D" type="Line2D" parent="."]
 visible = false
@@ -64,9 +111,17 @@ script = ExtResource("7_3m2sm")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 shape = SubResource("CircleShape2D_rby6y")
 
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_mask = 4
+script = ExtResource("6_xpeu6")
+health_component = NodePath("../Components/Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_8ejvj")
+
 [node name="Components" type="Node2D" parent="."]
 
-[node name="MouseDrag" type="Node2D" parent="Components"]
+[node name="MouseDrag" type="Node" parent="Components"]
 script = ExtResource("5_njknp")
 
 [node name="ArrowPivotPoint" type="Node2D" parent="Components"]
@@ -78,15 +133,35 @@ visible = false
 position = Vector2(22, 0)
 rotation = 3.14159
 
+[node name="PlayAnimationComponent" type="Node" parent="Components" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("8_36xli")
+animation_player = NodePath("../../AnimationPlayer")
+animation_name = &"die"
+
+[node name="Health" type="Node" parent="Components"]
+unique_name_in_owner = true
+script = ExtResource("10_t6e1v")
+max_health = 1
+
+[node name="TimeScale" type="Node" parent="Components"]
+script = ExtResource("6_aatny")
+time_scale = 0.1
+
 [node name="BulletSpawner" type="Marker2D" parent="."]
 script = ExtResource("8_7487g")
 data = SubResource("Resource_al1no")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_q5je0")
+}
 
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="Components/Health" method="kill"]
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="drag_ended" from="Components/MouseDrag" to="." method="_on_mouse_drag_drag_ended"]
-[connection signal="drag_ended" from="Components/MouseDrag" to="TimeScale" method="restore_time" unbinds=1]
-[connection signal="drag_ended" from="Components/MouseDrag" to="BulletSpawner" method="shoot" unbinds=1]
+[connection signal="drag_ended" from="Components/MouseDrag" to="Components/TimeScale" method="restore_time" unbinds=1]
 [connection signal="drag_started" from="Components/MouseDrag" to="." method="_on_mouse_drag_drag_started"]
-[connection signal="drag_started" from="Components/MouseDrag" to="TimeScale" method="scale_time" unbinds=1]
+[connection signal="drag_started" from="Components/MouseDrag" to="Components/TimeScale" method="scale_time" unbinds=1]
 [connection signal="dragging" from="Components/MouseDrag" to="." method="_on_mouse_drag_dragging"]
+[connection signal="died" from="Components/Health" to="Components/TimeScale" method="restore_time"]
+[connection signal="died" from="Components/Health" to="Components/PlayAnimationComponent" method="play"]

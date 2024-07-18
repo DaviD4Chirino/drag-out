@@ -64,3 +64,6 @@ func _on_mouse_drag_drag_ended(_position: Vector2) -> void:
 func set_drag_distance(val: float) -> void:
 	drag_distance = val
 	drag_distance = clampf(drag_distance, drag_min_distance, drag_max_distance)
+
+func _on_hurtbox_area_entered(_area: Area2D) -> void:
+	%Health.damage(1)
