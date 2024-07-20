@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://b60qwjqnxrkpj"]
+
+[ext_resource type="FontFile" uid="uid://5aas87b3nbpt" path="res://assets/fonts/Kaph/Kaph-Regular.otf" id="1_wyd0w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_w4mks"]
+font = ExtResource("1_wyd0w")
+font_size = 11
+font_color = Color(0.96, 0.79648, 0.2592, 1)
+shadow_size = 4
+shadow_color = Color(0.75, 0.15, 0, 1)
+shadow_offset = Vector2(-2, 1)
+
+[node name="ComboUI" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 92.0
+offset_bottom = 29.0
+text = "COMBO X 16	"
+label_settings = SubResource("LabelSettings_w4mks")
+vertical_alignment = 1

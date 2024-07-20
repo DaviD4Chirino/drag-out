@@ -82,13 +82,13 @@ func damage(amount: int) -> void:
 
 	health -= amount
 
-	damaged.emit(old_heath - health)
-	changed.emit(health)
-		
 	if is_dead():
 		died.emit()
 		# if is dead we don´t care for the rest of the code
 		return
+		
+	damaged.emit(old_heath - health)
+	changed.emit(health)
 	
 	if cooldown > 0.0:
 		invulnerable = true

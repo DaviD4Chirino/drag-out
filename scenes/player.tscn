@@ -38,6 +38,9 @@ shots = 2
 delay_between_shots = 0.15
 rotate_each_shot = 0.0
 
+[sub_resource type="Animation" id="Animation_x0x2c"]
+length = 0.001
+
 [sub_resource type="Animation" id="Animation_a3tm4"]
 resource_name = "die"
 length = 0.5
@@ -70,9 +73,6 @@ tracks/1/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_x0x2c"]
-length = 0.001
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q5je0"]
 _data = {
 "RESET": SubResource("Animation_x0x2c"),
@@ -82,6 +82,7 @@ _data = {
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 2147483648
 script = ExtResource("1_6wwhw")
+arrow_length = 0.1
 force_absorption = 5.0
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
@@ -163,5 +164,5 @@ libraries = {
 [connection signal="drag_started" from="Components/MouseDrag" to="." method="_on_mouse_drag_drag_started"]
 [connection signal="drag_started" from="Components/MouseDrag" to="Components/TimeScale" method="scale_time" unbinds=1]
 [connection signal="dragging" from="Components/MouseDrag" to="." method="_on_mouse_drag_dragging"]
-[connection signal="died" from="Components/Health" to="Components/TimeScale" method="restore_time"]
 [connection signal="died" from="Components/Health" to="Components/PlayAnimationComponent" method="play"]
+[connection signal="died" from="Components/Health" to="Components/TimeScale" method="restore_time"]

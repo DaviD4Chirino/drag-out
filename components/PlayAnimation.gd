@@ -5,6 +5,9 @@ class_name PlayAnimationComponent
 
 @export var animation_name: StringName = &""
 
+## If this is false, it will start the animation from the beginning on every call
+@export var dont_repeat: bool = true
+
 func _enter_tree() -> void:
 	assert(animation_player, "you must provide an animation_player")
 	assert(
@@ -13,4 +16,8 @@ func _enter_tree() -> void:
 	)
 
 func play():
+	var is_already_playing: bool = animation_player.current_animation == animation_name
+
+	if is_already_playing and dont_repeat: return
+
 	animation_player.play(animation_name)

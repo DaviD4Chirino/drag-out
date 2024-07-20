@@ -23,8 +23,8 @@ func _physics_process(delta):
 	var collision: KinematicCollision2D = move_and_collide(velocity * delta)
 	if collision:
 		velocity = velocity.bounce(collision.get_normal())
-		if velocity.length() <= 0.0: return
-		velocity = velocity.normalized() * (velocity.length() - force_absorption)
+		# if velocity.length() <= 0.0: return
+		# velocity = velocity.normalized() * (velocity.length() - force_absorption)
 
 func bounce(dir: Vector2):
 	velocity = bounce(dir)
