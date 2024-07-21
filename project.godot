@@ -24,10 +24,10 @@ SaveSystem="*res://addons/save_system/save_system.gd"
 Utility="*res://autoloads/Utility.gd"
 SoundManager="*res://addons/sound_manager/sound_manager.gd"
 g="*res://autoloads/global.gd"
-Onstart="*res://autoloads/onstart.gd"
 SceneManager="*res://addons/awesome_scene_manager/autoloads/SceneManager.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 Cursor="*res://addons/awesome_custom_cursor/Autoloads/Cursor.tscn"
+Onstart="*res://autoloads/onstart.gd"
 
 [display]
 

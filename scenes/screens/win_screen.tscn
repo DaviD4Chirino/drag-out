@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://cf6fpd00bacsp"]
+[gd_scene load_steps=8 format=3 uid="uid://cf6fpd00bacsp"]
 
 [ext_resource type="Script" path="res://scenes/bullet_spawner.gd" id="1_mto4j"]
 [ext_resource type="Script" path="res://scenes/screens/win_screen.gd" id="1_ucfbv"]
 [ext_resource type="Script" path="res://resources/bulletSpawnerData.gd" id="2_h7sh0"]
 [ext_resource type="PackedScene" uid="uid://dfuktoqdoee2j" path="res://scenes/particles/firework_projectile.tscn" id="3_ixdei"]
+[ext_resource type="Script" path="res://components/RNG.gd" id="5_1hq8k"]
 
 [sub_resource type="Curve2D" id="Curve2D_6hfoq"]
 _data = {
@@ -41,5 +42,9 @@ process_callback = 0
 wait_time = 0.5
 autostart = true
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="RNG" type="Node" parent="."]
+script = ExtResource("5_1hq8k")
+
 [connection signal="timeout" from="Timer" to="Path2D/Point/BulletSpawner" method="shoot"]
+[connection signal="timeout" from="Timer" to="RNG" method="get_range"]
+[connection signal="range_generated" from="RNG" to="Path2D/Point" method="set_progress_ratio"]
