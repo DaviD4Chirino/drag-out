@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=4 uid="uid://b87vogj05ycr5"]
+[gd_scene load_steps=12 format=4 uid="uid://b87vogj05ycr5"]
 
 [ext_resource type="Script" path="res://classes/Level.gd" id="1_ftkai"]
 [ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="2_pby6s"]
+[ext_resource type="PackedScene" uid="uid://bff21xv0p7mes" path="res://scenes/background.tscn" id="2_v8446"]
 [ext_resource type="Shader" path="res://shaders/texture_scrolling.gdshader" id="3_6y1vm"]
 [ext_resource type="Texture2D" uid="uid://b6d8w3olh0k0i" path="res://assets/patterns/pattern_15.png" id="4_obj6u"]
 [ext_resource type="PackedScene" uid="uid://dvgnpl5mvai8q" path="res://scenes/blocks/block_normal.tscn" id="5_aafpi"]
@@ -56,10 +57,9 @@ sources/0 = SubResource("TileSetScenesCollectionSource_2r8ph")
 script = ExtResource("1_ftkai")
 metadata/_edit_vertical_guides_ = [-59.0]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-layer = -1
+[node name="Background" parent="." instance=ExtResource("2_v8446")]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+[node name="TextureRect" type="TextureRect" parent="Background"]
 material = SubResource("ShaderMaterial_ysbxp")
 anchors_preset = 15
 anchor_right = 1.0

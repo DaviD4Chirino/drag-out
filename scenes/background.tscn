@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bff21xv0p7mes"]
+
+[node name="Background" type="CanvasLayer"]
+process_mode = 3
+layer = -1

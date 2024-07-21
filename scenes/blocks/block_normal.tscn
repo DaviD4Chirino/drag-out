@@ -169,7 +169,7 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"queue_free"
+"method": &"die"
 }]
 }
 
@@ -208,7 +208,7 @@ libraries = {
 "": SubResource("AnimationLibrary_5joil")
 }
 
-[node name="PlayAnimationComponent" type="Node" parent="." node_paths=PackedStringArray("animation_player")]
+[node name="PlayColorCycle" type="Node" parent="." node_paths=PackedStringArray("animation_player")]
 script = ExtResource("7_u821g")
 animation_player = NodePath("../AnimationPlayer")
 animation_name = &"color_cycle"
@@ -220,5 +220,5 @@ animation_player = NodePath("../AnimationPlayer")
 animation_name = &"hit_flash"
 
 [connection signal="changed" from="Hurtbox/HealthComponent" to="Sprite" method="set_frame"]
-[connection signal="damaged" from="Hurtbox/HealthComponent" to="PlayAnimationComponent" method="play" unbinds=1]
+[connection signal="damaged" from="Hurtbox/HealthComponent" to="PlayColorCycle" method="play" unbinds=1]
 [connection signal="died" from="Hurtbox/HealthComponent" to="PlayHitFlash" method="play"]

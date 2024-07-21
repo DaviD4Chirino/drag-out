@@ -14,6 +14,9 @@ signal level_restarted
 
 signal player_stopped()
 
+## Blocks Signals
+signal last_block_destroyed
+
 ##use this to check if the signal was emitted
 func test_signal():
 	print("p stop")
