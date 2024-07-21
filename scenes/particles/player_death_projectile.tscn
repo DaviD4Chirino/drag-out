@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://gocibnpm2sqq"]
+
+[ext_resource type="Script" path="res://scenes/particles/player_death_projectile.gd" id="1_an2f3"]
+[ext_resource type="Texture2D" uid="uid://kw8rlh1joexn" path="res://assets/breakout/player_death_particle/explosion1.png" id="2_3nct0"]
+[ext_resource type="Texture2D" uid="uid://dbeptn74uhs73" path="res://assets/breakout/player_death_particle/explosion2.png" id="3_l0pyy"]
+[ext_resource type="Texture2D" uid="uid://d2nc5r0l36l3v" path="res://assets/breakout/player_death_particle/explosion3.png" id="4_v1msv"]
+[ext_resource type="Texture2D" uid="uid://crj6t2o2digfv" path="res://assets/breakout/player_death_particle/explosion4.png" id="5_jurw4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k72kl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3nct0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_l0pyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_v1msv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jurw4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="PlayerDeathProjectile" type="Node2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_an2f3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_k72kl")
+autoplay = "default"
+frame = 2
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="timeout" from="." to="." method="queue_free"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="queue_free"]

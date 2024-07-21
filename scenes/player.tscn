@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://components/interaction/Hitbox.gd" id="7_3m2sm"]
 [ext_resource type="Script" path="res://components/PlayAnimation.gd" id="8_36xli"]
 [ext_resource type="Script" path="res://scenes/bullet_spawner.gd" id="8_7487g"]
-[ext_resource type="PackedScene" uid="uid://gocibnpm2sqq" path="res://scenes/particles/player_death_particle.tscn" id="9_x3ft8"]
+[ext_resource type="PackedScene" uid="uid://gocibnpm2sqq" path="res://scenes/particles/player_death_projectile.tscn" id="9_x3ft8"]
 [ext_resource type="Script" path="res://resources/bulletSpawnerData.gd" id="10_e2w2c"]
 [ext_resource type="Script" path="res://components/Health.gd" id="10_t6e1v"]
 

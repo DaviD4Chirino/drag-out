@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://dfuktoqdoee2j"]
+
+[ext_resource type="Script" path="res://scenes/particles/firework_projectile.gd" id="1_v0bd5"]
+[ext_resource type="Texture2D" uid="uid://dk7nl0j0ah8wd" path="res://assets/pixel_firework/white/3.png" id="2_kf6yv"]
+[ext_resource type="Texture2D" uid="uid://cjy7lh67f3rho" path="res://assets/pixel_firework/white/4.png" id="3_j2ydi"]
+[ext_resource type="Texture2D" uid="uid://cuopf0obv3ux2" path="res://assets/pixel_firework/white/5.png" id="4_ur0lg"]
+[ext_resource type="Texture2D" uid="uid://bqelm4dnvd74f" path="res://assets/pixel_firework/white/6.png" id="5_0om8q"]
+[ext_resource type="Texture2D" uid="uid://lqt0yffdn5a4" path="res://assets/pixel_firework/white/7.png" id="6_48vid"]
+[ext_resource type="Texture2D" uid="uid://ua5i15i230y7" path="res://assets/pixel_firework/white/2.png" id="7_q0w8p"]
+[ext_resource type="Texture2D" uid="uid://dv7d1imattl61" path="res://assets/pixel_firework/white/1.png" id="8_lotyw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yakq8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kf6yv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j2ydi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ur0lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0om8q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_48vid")
+}],
+"loop": false,
+"name": &"detonation",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_q0w8p")
+}],
+"loop": false,
+"name": &"flying",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_lotyw")
+}],
+"loop": false,
+"name": &"start",
+"speed": 15.0
+}]
+
+[node name="FireworkProjectile" type="Node2D"]
+script = ExtResource("1_v0bd5")
+colors = Array[Color]([Color(1, 0.31, 0.1, 1), Color(1, 1, 0.160784, 1), Color(0, 0.643137, 1, 1), Color(0, 1, 0.584314, 1), Color(1, 0.607843, 0, 1)])
+lifetime = 1.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_yakq8")
+animation = &"detonation"
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]
