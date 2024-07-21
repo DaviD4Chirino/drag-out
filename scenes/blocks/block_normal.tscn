@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://dvgnpl5mvai8q"]
 
-[ext_resource type="Script" path="res://classes/Brick.gd" id="1_pb03v"]
+[ext_resource type="Script" path="res://classes/Block.gd" id="1_pb03v"]
 [ext_resource type="Script" path="res://components/interaction/Hurtbox.gd" id="2_p4a45"]
 [ext_resource type="Script" path="res://components/Health.gd" id="3_nyjb6"]
 [ext_resource type="Shader" path="res://shaders/hit_flash.gdshader" id="4_ulpvo"]

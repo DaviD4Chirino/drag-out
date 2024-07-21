@@ -3,6 +3,9 @@ class_name Level
 
 static var is_paused: bool = false
 
+func _ready() -> void:
+	g.current_level = self
+
 static func pause() -> void:
 	is_paused = true
 	Utility.pause_game()
