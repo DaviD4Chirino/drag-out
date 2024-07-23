@@ -1,0 +1,90 @@
+[gd_scene load_steps=14 format=3 uid="uid://badt5owyfuv8"]
+
+[ext_resource type="Script" path="res://classes/Block.gd" id="1_bmm5c"]
+[ext_resource type="Script" path="res://components/interaction/Hurtbox.gd" id="2_xasus"]
+[ext_resource type="Script" path="res://components/Health.gd" id="3_d6lpf"]
+[ext_resource type="Shader" path="res://shaders/color_cycling.gdshader" id="4_kc5qf"]
+[ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="5_2oid5"]
+[ext_resource type="AnimationLibrary" uid="uid://dfyqlrp1a25v6" path="res://animations/libraries/block.res" id="5_vsqov"]
+[ext_resource type="Script" path="res://components/PlayAnimation.gd" id="6_yp3b8"]
+[ext_resource type="Script" path="res://components/Points.gd" id="7_8bw7l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4vnx"]
+size = Vector2(16, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uuloh"]
+resource_local_to_scene = true
+shader = ExtResource("4_kc5qf")
+shader_parameter/start_frame = 0
+shader_parameter/current_frame = 5
+shader_parameter/mix_ratio = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb5oo"]
+atlas = ExtResource("5_2oid5")
+region = Rect2(0, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18nmv"]
+atlas = ExtResource("5_2oid5")
+region = Rect2(19, 0, 16, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_viqvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb5oo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18nmv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BlockRed2HP" type="StaticBody2D"]
+collision_layer = 2
+script = ExtResource("1_bmm5c")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_layer = 2
+script = ExtResource("2_xasus")
+health_component = NodePath("HealthComponent")
+
+[node name="HealthComponent" type="Node" parent="Hurtbox"]
+script = ExtResource("3_d6lpf")
+max_health = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_t4vnx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_t4vnx")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_uuloh")
+sprite_frames = SubResource("SpriteFrames_viqvc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"block": ExtResource("5_vsqov")
+}
+
+[node name="PlayColorCycle" type="Node" parent="AnimationPlayer" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("6_yp3b8")
+animation_player = NodePath("..")
+animation_name = &"block/color_cycle"
+dont_repeat = false
+
+[node name="PlayHitFlash" type="Node" parent="AnimationPlayer" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("6_yp3b8")
+animation_player = NodePath("..")
+animation_name = &"block/hit_flash"
+
+[node name="PointsComponent" type="Node" parent="."]
+script = ExtResource("7_8bw7l")
+amount = 200
+
+[connection signal="damaged" from="Hurtbox/HealthComponent" to="Sprite" method="set_frame"]
+[connection signal="damaged" from="Hurtbox/HealthComponent" to="AnimationPlayer/PlayColorCycle" method="play" unbinds=1]
+[connection signal="died" from="Hurtbox/HealthComponent" to="AnimationPlayer/PlayHitFlash" method="play"]
+[connection signal="died" from="Hurtbox/HealthComponent" to="PointsComponent" method="send_points"]

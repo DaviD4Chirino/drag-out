@@ -1,0 +1,124 @@
+[gd_scene load_steps=18 format=3 uid="uid://dvgnpl5mvai8q"]
+
+[ext_resource type="Script" path="res://classes/Block.gd" id="1_rqaco"]
+[ext_resource type="Script" path="res://components/interaction/Hurtbox.gd" id="2_bw88v"]
+[ext_resource type="Script" path="res://components/Health.gd" id="3_35e00"]
+[ext_resource type="Shader" path="res://shaders/hit_flash.gdshader" id="4_1jqnx"]
+[ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="5_r8xiq"]
+[ext_resource type="Script" path="res://components/PlayAnimation.gd" id="7_yl5ct"]
+[ext_resource type="AnimationLibrary" uid="uid://dfyqlrp1a25v6" path="res://animations/libraries/block.res" id="8_t86i6"]
+[ext_resource type="Script" path="res://components/Message.gd" id="8_udxqc"]
+[ext_resource type="Script" path="res://components/Points.gd" id="9_c8l5s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2ae0"]
+size = Vector2(16, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ao25d"]
+resource_local_to_scene = true
+shader = ExtResource("4_1jqnx")
+shader_parameter/active = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8787v"]
+atlas = ExtResource("5_r8xiq")
+region = Rect2(38, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl0hb"]
+atlas = ExtResource("5_r8xiq")
+region = Rect2(76, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4p8h"]
+atlas = ExtResource("5_r8xiq")
+region = Rect2(57, 0, 16, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p3o31"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8787v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xl0hb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4p8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8787v")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_pn3vd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/active")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3nqgy"]
+_data = {
+"RESET": SubResource("Animation_pn3vd")
+}
+
+[node name="BlockNormal3hp" type="StaticBody2D"]
+collision_layer = 2147483648
+script = ExtResource("1_rqaco")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_layer = 2
+script = ExtResource("2_bw88v")
+health_component = NodePath("HealthComponent")
+
+[node name="HealthComponent" type="Node" parent="Hurtbox"]
+script = ExtResource("3_35e00")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_p2ae0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_p2ae0")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_ao25d")
+sprite_frames = SubResource("SpriteFrames_p3o31")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_3nqgy"),
+"block": ExtResource("8_t86i6")
+}
+
+[node name="PlayColorCycle" type="Node" parent="AnimationPlayer" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("7_yl5ct")
+animation_player = NodePath("..")
+animation_name = &"block/color_cycle"
+dont_repeat = false
+
+[node name="PlayHitFlash" type="Node" parent="AnimationPlayer" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("7_yl5ct")
+animation_player = NodePath("..")
+animation_name = &"block/hit_flash"
+
+[node name="SendMessageComponent" type="Node" parent="."]
+script = ExtResource("8_udxqc")
+enabled = false
+
+[node name="PointsComponent" type="Node" parent="."]
+script = ExtResource("9_c8l5s")
+amount = 300
+
+[connection signal="changed" from="Hurtbox/HealthComponent" to="Sprite" method="set_frame"]
+[connection signal="damaged" from="Hurtbox/HealthComponent" to="AnimationPlayer/PlayColorCycle" method="play" unbinds=1]
+[connection signal="died" from="Hurtbox/HealthComponent" to="AnimationPlayer/PlayHitFlash" method="play"]
+[connection signal="died" from="Hurtbox/HealthComponent" to="PointsComponent" method="send_points"]
+[connection signal="points_added" from="PointsComponent" to="SendMessageComponent" method="send"]

@@ -1,7 +1,7 @@
 extends Marker2D
 @export var label: Label = null
 
-var life_time: float = 2
+@export var life_time: float = 0.2
 var t: float = 0.0
 
 var speed: float = 20.0
@@ -16,7 +16,7 @@ var speed: float = 20.0
 
 @export var rainbow: bool = false
 ##Lower the faster
-var rainbow_speed: float = 1.2
+var rainbow_speed: float = 0.01
 
 var color = Color.BLACK
 
@@ -31,7 +31,7 @@ func _process(delta):
 
 	if rainbow:
 		color = Color.from_hsv(t * rainbow_speed, 1, 1)
-		label.modulate = color
+		label.label_settings.font_color = color
 	
 	t += delta
 	

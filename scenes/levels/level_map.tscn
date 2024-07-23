@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=4 uid="uid://112iayg5u51l"]
 
 [ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="1_k3bwo"]
-[ext_resource type="PackedScene" uid="uid://dvgnpl5mvai8q" path="res://scenes/blocks/block_normal.tscn" id="2_sk62l"]
+[ext_resource type="PackedScene" uid="uid://dvgnpl5mvai8q" path="res://scenes/blocks/block_red_3hp.tscn" id="2_sk62l"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bq6rk"]
 tile_data = PackedInt32Array(0, 327680, 4, 65536, 327680, 5)

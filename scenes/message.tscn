@@ -4,12 +4,16 @@
 [ext_resource type="Script" path="res://scenes/message.gd" id="1_g1urx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_38cdc"]
+resource_local_to_scene = true
 font = ExtResource("1_134ge")
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
-[node name="Message" type="Marker2D"]
+[node name="Message" type="Marker2D" node_paths=PackedStringArray("label")]
 script = ExtResource("1_g1urx")
+label = NodePath("Label")
+life_time = 1.0
+rainbow = true
 
 [node name="Label" type="Label" parent="."]
 z_index = 4096

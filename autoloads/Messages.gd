@@ -9,12 +9,12 @@ func send_message(
 	_global_position: Vector2,
 	rainbow: bool=false
 ):
-	var spread = 30
+	# var spread = 30
 
-	_global_position = Vector2(
-		randf_range(_global_position.x - spread, _global_position.x + spread),
-		randf_range(_global_position.y - spread, _global_position.y + spread)
-	)
+	# _global_position = Vector2(
+	# 	randf_range(_global_position.x - spread, _global_position.x + spread),
+	# 	randf_range(_global_position.y - spread, _global_position.y + spread)
+	# )
 
 	var new_message = MESSAGE_SCENE.instantiate()
 	
