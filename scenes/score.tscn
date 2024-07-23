@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://v4ltsvnw6ed3"]
+
+[ext_resource type="FontFile" uid="uid://5aas87b3nbpt" path="res://assets/fonts/Kaph/Kaph-Regular.otf" id="1_kblc6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fpnm4"]
+font = ExtResource("1_kblc6")
+font_size = 9
+
+[node name="Score" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "45210"
+label_settings = SubResource("LabelSettings_fpnm4")

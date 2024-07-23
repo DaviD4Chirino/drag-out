@@ -1,5 +1,4 @@
 extends Node
-class_name Points
 
 var points: int = 0: set = set_points
 

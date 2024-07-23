@@ -28,6 +28,9 @@ SceneManager="*res://addons/awesome_scene_manager/autoloads/SceneManager.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 Cursor="*res://addons/awesome_custom_cursor/Autoloads/Cursor.tscn"
 Onstart="*res://autoloads/onstart.gd"
+Stats="*res://autoloads/stats.gd"
+Messages="*res://autoloads/Messages.gd"
+PointsManager="*res://autoloads/Points.gd"
 
 [display]
 

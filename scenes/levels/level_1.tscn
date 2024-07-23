@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://b87vogj05ycr5"]
+[gd_scene load_steps=14 format=4 uid="uid://b87vogj05ycr5"]
 
 [ext_resource type="Script" path="res://classes/Level.gd" id="1_ftkai"]
 [ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="2_pby6s"]
@@ -6,11 +6,13 @@
 [ext_resource type="Shader" path="res://shaders/texture_scrolling.gdshader" id="3_6y1vm"]
 [ext_resource type="Texture2D" uid="uid://b6d8w3olh0k0i" path="res://assets/patterns/pattern_15.png" id="4_obj6u"]
 [ext_resource type="PackedScene" uid="uid://dvgnpl5mvai8q" path="res://scenes/blocks/block_normal.tscn" id="5_aafpi"]
+[ext_resource type="Script" path="res://scenes/levels/BackgroundRect.gd" id="5_f5ce5"]
+[ext_resource type="PackedScene" uid="uid://dfnqydnmydjr4" path="res://scenes/player.tscn" id="8_o2g7v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ysbxp"]
 shader = ExtResource("3_6y1vm")
-shader_parameter/scroll_speed = 0.01
-shader_parameter/angle_degrees = 12.632
+shader_parameter/scroll_speed = 0.05
+shader_parameter/angle_degrees = 45.0
 shader_parameter/repeat_x = 10.0
 shader_parameter/repeat_y = 10.0
 shader_parameter/row_offset = 0.0
@@ -71,6 +73,8 @@ size_flags_vertical = 3
 texture = ExtResource("4_obj6u")
 expand_mode = 1
 stretch_mode = 1
+script = ExtResource("5_f5ce5")
+speed = 30.0
 
 [node name="TileLayers" type="Node2D" parent="."]
 
@@ -84,3 +88,6 @@ tile_set = SubResource("TileSet_o3ih1")
 [node name="blocks" type="TileMapLayer" parent="TileLayers"]
 tile_map_data = PackedByteArray("AAACAAQAAAAAAAAAAQADAAQAAAAAAAAAAQAEAAQAAAAAAAAAAQAFAAQAAAAAAAAAAQAGAAQAAAAAAAAAAQACAAUAAAAAAAAAAQADAAUAAAAAAAAAAQAEAAUAAAAAAAAAAQAFAAUAAAAAAAAAAQAGAAUAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_3i84b")
+
+[node name="Player" parent="." instance=ExtResource("8_o2g7v")]
+position = Vector2(76, 213)

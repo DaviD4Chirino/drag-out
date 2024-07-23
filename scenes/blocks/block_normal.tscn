@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dvgnpl5mvai8q"]
+[gd_scene load_steps=21 format=3 uid="uid://dvgnpl5mvai8q"]
 
 [ext_resource type="Script" path="res://classes/Block.gd" id="1_pb03v"]
 [ext_resource type="Script" path="res://components/interaction/Hurtbox.gd" id="2_p4a45"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="5_vha3g"]
 [ext_resource type="Shader" path="res://shaders/color_cycling.gdshader" id="6_i72uo"]
 [ext_resource type="Script" path="res://components/PlayAnimation.gd" id="7_u821g"]
+[ext_resource type="Script" path="res://components/Message.gd" id="8_lx04g"]
+[ext_resource type="Script" path="res://components/Points.gd" id="9_x1ivb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p2ae0"]
 size = Vector2(16, 8)
@@ -219,6 +221,15 @@ script = ExtResource("7_u821g")
 animation_player = NodePath("../AnimationPlayer")
 animation_name = &"hit_flash"
 
+[node name="SendMessageComponent" type="Node" parent="."]
+script = ExtResource("8_lx04g")
+
+[node name="PointsComponent" type="Node" parent="."]
+script = ExtResource("9_x1ivb")
+amount = 100
+
 [connection signal="changed" from="Hurtbox/HealthComponent" to="Sprite" method="set_frame"]
 [connection signal="damaged" from="Hurtbox/HealthComponent" to="PlayColorCycle" method="play" unbinds=1]
 [connection signal="died" from="Hurtbox/HealthComponent" to="PlayHitFlash" method="play"]
+[connection signal="died" from="Hurtbox/HealthComponent" to="PointsComponent" method="send_points"]
+[connection signal="points_added" from="PointsComponent" to="SendMessageComponent" method="send"]

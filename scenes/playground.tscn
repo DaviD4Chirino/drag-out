@@ -1,11 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://mel78chd1g2b"]
+[gd_scene load_steps=2 format=3 uid="uid://mel78chd1g2b"]
 
 [ext_resource type="PackedScene" uid="uid://b87vogj05ycr5" path="res://scenes/levels/level_1.tscn" id="1_8467d"]
-[ext_resource type="PackedScene" uid="uid://dfnqydnmydjr4" path="res://scenes/player.tscn" id="2_ehkdw"]
 
 [node name="Playground" type="Node2D"]
 
 [node name="Level1" parent="." instance=ExtResource("1_8467d")]
-
-[node name="Player" parent="." instance=ExtResource("2_ehkdw")]
-position = Vector2(76, 213)

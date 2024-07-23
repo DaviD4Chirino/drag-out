@@ -19,6 +19,9 @@ var drag_direction: Vector2 = Vector2.ZERO
 var force: float = 0.0
 var idle: bool = true
 
+func _ready() -> void:
+	g.player = self
+
 func _physics_process(delta):
 	var collision: KinematicCollision2D = move_and_collide(velocity * delta)
 	if collision:

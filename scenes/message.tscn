@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://cd1ws1m1ohh8v"]
+
+[ext_resource type="FontFile" uid="uid://dcbb1g3rjx1o2" path="res://assets/fonts/monogram/monogram-extended.ttf" id="1_134ge"]
+[ext_resource type="Script" path="res://scenes/message.gd" id="1_g1urx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_38cdc"]
+font = ExtResource("1_134ge")
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Message" type="Marker2D"]
+script = ExtResource("1_g1urx")
+
+[node name="Label" type="Label" parent="."]
+z_index = 4096
+z_as_relative = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -6.5
+offset_right = 9.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100"
+label_settings = SubResource("LabelSettings_38cdc")
