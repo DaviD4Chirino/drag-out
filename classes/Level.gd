@@ -6,10 +6,13 @@ static var is_paused: bool = false
 func _ready() -> void:
 	g.current_level = self
 	SignalBus.last_block_destroyed.connect(_on_last_block_destroyed)
+	SignalBus.player_initial_movement.connect(
+		func():
+			SignalBus.level_started.emit()
+	)
 
 func _on_last_block_destroyed() -> void:
 	get_tree().quit()
-	pass
 
 static func pause() -> void:
 	is_paused = true

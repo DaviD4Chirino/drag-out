@@ -13,9 +13,19 @@ signal level_restarted
 ##
 
 signal player_stopped()
+signal player_initial_movement
 
 ## Blocks Signals
 signal last_block_destroyed
+
+## Timer signals
+signal timer_low
+signal timer_timeout
+signal timer_started
+
+## Level signals
+
+signal level_started
 
 ##use this to check if the signal was emitted
 func test_signal():

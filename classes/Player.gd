@@ -17,7 +17,12 @@ var drag_distance: float = 0: set = set_drag_distance
 
 var drag_direction: Vector2 = Vector2.ZERO
 var force: float = 0.0
-var idle: bool = true
+var idle: bool = true:
+	set(val):
+		var previous_val: bool = idle
+		idle = val
+		if previous_val == true and val == false:
+			SignalBus.player_initial_movement.emit()
 
 func _ready() -> void:
 	g.player = self
@@ -28,10 +33,6 @@ func _physics_process(delta):
 		velocity = velocity.bounce(collision.get_normal())
 		# if velocity.length() <= 0.0: return
 		# velocity = velocity.normalized() * (velocity.length() - force_absorption)
-
-func bounce(dir: Vector2):
-	velocity = bounce(dir)
-	pass
 
 func _on_mouse_drag_drag_started(_position: Vector2) -> void:
 	# Engine.time_scale = slowdown_scale
@@ -59,7 +60,8 @@ func _on_mouse_drag_drag_ended(_position: Vector2) -> void:
 
 	velocity = new_vel
 
-	idle = false
+	if idle:
+		self.idle = false
 
 	drag_direction = Vector2.ZERO
 	%ArrowGuide.hide()

@@ -1,30 +1,39 @@
-[gd_scene load_steps=3 format=3 uid="uid://gx68yap3qlye"]
+[gd_scene load_steps=6 format=3 uid="uid://gx68yap3qlye"]
 
 [ext_resource type="Script" path="res://scenes/time_left.gd" id="1_uig8q"]
 [ext_resource type="Script" path="res://addons/ExtendTimer/etimer.gd" id="2_20tc7"]
+[ext_resource type="FontFile" uid="uid://dcrn22fn5tb2b" path="res://assets/fonts/CompassPro.ttf" id="2_eax7f"]
+[ext_resource type="Texture2D" uid="uid://cocawec6qx36y" path="res://assets/breakout/timer separator.png" id="2_yshrf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_333hq"]
+font = ExtResource("2_eax7f")
+font_color = Color(1, 0.733333, 0, 1)
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(-1, 2)
 
 [node name="TimeLeft" type="Node2D"]
 script = ExtResource("1_uig8q")
+wait_time = 5.0
 
-[node name="Timer" type="Timer" parent="."]
-unique_name_in_owner = true
-wait_time = 120.0
-autostart = true
+[node name="TimerSeparator" type="Sprite2D" parent="."]
+position = Vector2(22, 13)
+texture = ExtResource("2_yshrf")
 
 [node name="Label" type="Label" parent="."]
 unique_name_in_owner = true
-offset_right = 40.0
+offset_right = 41.0
 offset_bottom = 23.0
-text = "200"
+text = "00:00.0"
+label_settings = SubResource("LabelSettings_333hq")
 
 [node name="ETimer" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("2_20tc7")
-time_wait = 65.0
+process_callback = 1
+time_wait = 0.1
 oneshot = true
-autostart = true
-time_emit = Array[int]([10])
 
 [connection signal="every_milisecond" from="ETimer" to="." method="_on_e_timer_every_milisecond"]
-[connection signal="every_time" from="ETimer" to="." method="_on_e_timer_every_time"]
 [connection signal="timeout" from="ETimer" to="." method="_on_e_timer_timeout"]
