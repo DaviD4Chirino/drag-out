@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://gx68yap3qlye"]
+
+[ext_resource type="Script" path="res://scenes/time_left.gd" id="1_uig8q"]
+[ext_resource type="Script" path="res://addons/ExtendTimer/etimer.gd" id="2_20tc7"]
+
+[node name="TimeLeft" type="Node2D"]
+script = ExtResource("1_uig8q")
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 120.0
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+text = "200"
+
+[node name="ETimer" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_20tc7")
+time_wait = 65.0
+oneshot = true
+autostart = true
+time_emit = Array[int]([10])
+
+[connection signal="every_milisecond" from="ETimer" to="." method="_on_e_timer_every_milisecond"]
+[connection signal="every_time" from="ETimer" to="." method="_on_e_timer_every_time"]
+[connection signal="timeout" from="ETimer" to="." method="_on_e_timer_timeout"]

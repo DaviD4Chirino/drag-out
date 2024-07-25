@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://b87vogj05ycr5"]
+[gd_scene load_steps=16 format=4 uid="uid://b87vogj05ycr5"]
 
 [ext_resource type="Script" path="res://classes/Level.gd" id="1_ftkai"]
 [ext_resource type="Texture2D" uid="uid://da0acwbfa7ijx" path="res://assets/breakout/blocks.png" id="2_pby6s"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dfkg4625saoap" path="res://scenes/blocks/block_red_1hp.tscn" id="8_lh4vr"]
 [ext_resource type="PackedScene" uid="uid://dfnqydnmydjr4" path="res://scenes/player.tscn" id="8_o2g7v"]
 [ext_resource type="PackedScene" uid="uid://badt5owyfuv8" path="res://scenes/blocks/block_red_2hp.tscn" id="9_cccy1"]
+[ext_resource type="PackedScene" uid="uid://gx68yap3qlye" path="res://scenes/time_left.tscn" id="10_lxs56"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ysbxp"]
 shader = ExtResource("3_6y1vm")
@@ -92,3 +93,5 @@ tile_set = SubResource("TileSet_3i84b")
 
 [node name="Player" parent="." instance=ExtResource("8_o2g7v")]
 position = Vector2(76, 213)
+
+[node name="TimeLeft" parent="." instance=ExtResource("10_lxs56")]
