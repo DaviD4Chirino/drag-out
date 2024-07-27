@@ -14,6 +14,7 @@ signal level_restarted
 
 signal player_stopped()
 signal player_initial_movement
+signal played_died
 
 ## Blocks Signals
 signal last_block_destroyed

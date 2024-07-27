@@ -19,7 +19,7 @@ class_name ETimer extends Node
 ## Signal when timer is end
 signal timeout
 ## Signal every timer milisecond
-signal every_milisecond
+signal every_millisecond
 ## Signal every timer second
 signal every_second
 
@@ -78,7 +78,7 @@ func timer_update(delta: float) -> void:
 		
 		time_left -= 0.1
 		
-		every_milisecond.emit()
+		every_millisecond.emit()
 
 		if delta_time_tmp >= 1.0: # Every second
 			delta_time_tmp = 0.0

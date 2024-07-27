@@ -95,11 +95,13 @@ tile_set = SubResource("TileSet_3i84b")
 position = Vector2(76, 213)
 
 [node name="TimeLeft" parent="." instance=ExtResource("10_lxs56")]
-position = Vector2(3, 11)
-wait_time = 0.0
-
-[node name="ETimer" parent="TimeLeft" index="2"]
-process_callback = 0
 time_wait = 120.0
+oneshot = true
+
+[node name="Label" parent="TimeLeft" index="0"]
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 48.0
+offset_bottom = 35.0
 
 [editable path="TimeLeft"]

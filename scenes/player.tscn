@@ -165,5 +165,6 @@ libraries = {
 [connection signal="drag_started" from="Components/MouseDrag" to="." method="_on_mouse_drag_drag_started"]
 [connection signal="drag_started" from="Components/MouseDrag" to="Components/TimeScale" method="scale_time" unbinds=1]
 [connection signal="dragging" from="Components/MouseDrag" to="." method="_on_mouse_drag_dragging"]
+[connection signal="died" from="Components/Health" to="." method="_on_health_died"]
 [connection signal="died" from="Components/Health" to="Components/PlayAnimationComponent" method="play"]
 [connection signal="died" from="Components/Health" to="Components/TimeScale" method="restore_time"]

@@ -72,3 +72,8 @@ func set_drag_distance(val: float) -> void:
 
 func _on_hurtbox_area_entered(_area: Area2D) -> void:
 	%Health.damage(1)
+
+func _on_health_died() -> void:
+	SignalBus.played_died.emit()
+	
+	pass # Replace with function body.
