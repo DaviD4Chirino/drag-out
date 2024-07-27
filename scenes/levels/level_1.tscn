@@ -94,14 +94,7 @@ tile_set = SubResource("TileSet_3i84b")
 [node name="Player" parent="." instance=ExtResource("8_o2g7v")]
 position = Vector2(76, 213)
 
-[node name="TimeLeft" parent="." instance=ExtResource("10_lxs56")]
-time_wait = 120.0
-oneshot = true
+[node name="UI" type="CanvasLayer" parent="."]
 
-[node name="Label" parent="TimeLeft" index="0"]
-offset_left = 7.0
-offset_top = 12.0
-offset_right = 48.0
-offset_bottom = 35.0
-
-[editable path="TimeLeft"]
+[node name="TimeLeft" parent="UI" instance=ExtResource("10_lxs56")]
+current_position = 1

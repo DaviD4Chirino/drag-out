@@ -1,8 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://gx68yap3qlye"]
+[gd_scene load_steps=11 format=3 uid="uid://gx68yap3qlye"]
 
 [ext_resource type="Script" path="res://scenes/time_left.gd" id="1_uig8q"]
 [ext_resource type="FontFile" uid="uid://dcrn22fn5tb2b" path="res://assets/fonts/CompassPro.ttf" id="2_eax7f"]
 [ext_resource type="Texture2D" uid="uid://cocawec6qx36y" path="res://assets/breakout/timer separator.png" id="2_yshrf"]
+[ext_resource type="Script" path="res://addons/ExtendTimer/etimer.gd" id="4_c35e8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86mgl"]
+size = Vector2(144, 29)
 
 [sub_resource type="LabelSettings" id="LabelSettings_333hq"]
 font = ExtResource("2_eax7f")
@@ -12,17 +16,137 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(-1, 2)
 
-[node name="TimeLeft" type="Node"]
+[sub_resource type="Animation" id="Animation_6mof6"]
+resource_name = "slide_out_to_left"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Container/TimerSeparator:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(24, -0.25, 0, 0.166667, -30, -24, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Container/Label:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(4, 0, 0, 0.0782927, -43, -47, -0.088374, 1, 0, 0),
+"times": PackedFloat32Array(0.166667, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_28umu"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Container/TimerSeparator:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(24, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Container/Label:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(4, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_x7p4h"]
+resource_name = "slide_in_left"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Container/TimerSeparator:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-24, -0.25, 0, 0.2, 39.5, 24, -0.25, 0, 0.166667, -30),
+"times": PackedFloat32Array(0.1, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Container/Label:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-47, -0.088374, 1, 0, 0, 4, 0, 0, 0.0782927, -43),
+"times": PackedFloat32Array(0, 0.233333)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fs07u"]
+_data = {
+"RESET": SubResource("Animation_28umu"),
+"slide_in_left": SubResource("Animation_x7p4h"),
+"slide_out_to_left": SubResource("Animation_6mof6")
+}
+
+[node name="TimeLeft" type="Node2D"]
 script = ExtResource("1_uig8q")
 
-[node name="Label" type="Label" parent="."]
+[node name="TopScreen" type="Area2D" parent="."]
 unique_name_in_owner = true
-offset_right = 41.0
-offset_bottom = 23.0
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopScreen"]
+position = Vector2(72, 14.5)
+shape = SubResource("RectangleShape2D_86mgl")
+
+[node name="BottomScreen" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 226)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomScreen"]
+position = Vector2(72, 15.5)
+shape = SubResource("RectangleShape2D_86mgl")
+
+[node name="Container" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Container"]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 45.0
+offset_bottom = 27.0
 text = "00:00.0"
 label_settings = SubResource("LabelSettings_333hq")
 
-[node name="TimerSeparator" type="Sprite2D" parent="Label"]
+[node name="TimerSeparator" type="Sprite2D" parent="Container"]
 z_index = -1
-position = Vector2(22, 13)
+position = Vector2(24, 18)
 texture = ExtResource("2_yshrf")
+
+[node name="ETimer" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_c35e8")
+time_wait = 120.0
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_fs07u")
+}
+
+[connection signal="body_entered" from="TopScreen" to="." method="move_to_bottom" unbinds=1]
+[connection signal="body_entered" from="BottomScreen" to="." method="move_to_top" unbinds=1]
+[connection signal="every_millisecond" from="ETimer" to="." method="update_label"]
